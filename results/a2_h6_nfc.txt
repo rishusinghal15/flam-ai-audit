@@ -1,0 +1,25 @@
+H6: NFC normalization (v0 before) vs no NFC (after) [tokenizer=gpt2]
+corpus  lang non_nfc  tok_nfc  tok_raw  fert_nfc  fert_raw    fert_d  tpc_nfc  tpc_raw
+--------------------------------------------------------------------------------------
+sample  eng        0       99       99    1.2652    1.2652   +0.0000   0.2256   0.2256
+sample  hin        0      459      459    7.4485    7.4485   +0.0000   1.5791   1.5791
+flores  eng        0    27994    27994    1.2874    1.2874   +0.0000   0.2141   0.2141
+flores  hin       93   200696   200475    7.8651    7.8564   -0.0087   1.5293   1.5290
+flores  kan        7   367388   367427   22.5698   22.5723   +0.0025   2.6599   2.6599
+flores  tam        2   420194   420200   25.1270   25.1273   +0.0003   2.7239   2.7239
+flores  tel        1   350848   350863   20.5656   20.5662   +0.0006   2.6452   2.6452
+
+First 3 FLORES Hindi lines changed by NFC (code points before/raw vs after/NFC):
+  Line 6 (tok_raw=219, tok_nfc=221):
+    raw_cp_all: ['U+0907', 'U+0938', 'U+0938', 'U+0947', 'U+0020', 'U+092A', 'U+0939', 'U+0932', 'U+0947', 'U+002C', 'U+0020', 'U+0930', 'U+093F', 'U+0902', 'U+0917', 'U+0020', 'U+0915', 'U+0947', 'U+0020', 'U+0938', 'U+0940', 'U+0908', 'U+0913', 'U+002C', 'U+0020']...
+    nfc_cp_all: ['U+0907', 'U+0938', 'U+0938', 'U+0947', 'U+0020', 'U+092A', 'U+0939', 'U+0932', 'U+0947', 'U+002C', 'U+0020', 'U+0930', 'U+093F', 'U+0902', 'U+0917', 'U+0020', 'U+0915', 'U+0947', 'U+0020', 'U+0938', 'U+0940', 'U+0908', 'U+0913', 'U+002C', 'U+0020']...
+    changed_span: raw=['U+095B(DEVANAGARI LETTER ZA)'] -> nfc=['U+091C(DEVANAGARI LETTER JA)', 'U+093C(DEVANAGARI SIGN NUKTA)']
+  Line 25 (tok_raw=230, tok_nfc=233):
+    raw_cp_all: ['U+0930', 'U+0935', 'U+093F', 'U+0935', 'U+093E', 'U+0930', 'U+0020', 'U+0915', 'U+094B', 'U+0020', 'U+0926', 'U+0947', 'U+0930', 'U+0020', 'U+0936', 'U+093E', 'U+092E', 'U+002C', 'U+0020', 'U+092F', 'U+0942', 'U+0928', 'U+093E', 'U+0907', 'U+091F']...
+    nfc_cp_all: ['U+0930', 'U+0935', 'U+093F', 'U+0935', 'U+093E', 'U+0930', 'U+0020', 'U+0915', 'U+094B', 'U+0020', 'U+0926', 'U+0947', 'U+0930', 'U+0020', 'U+0936', 'U+093E', 'U+092E', 'U+002C', 'U+0020', 'U+092F', 'U+0942', 'U+0928', 'U+093E', 'U+0907', 'U+091F']...
+    changed_span: raw=['U+095B(DEVANAGARI LETTER ZA)'] -> nfc=['U+091C(DEVANAGARI LETTER JA)', 'U+093C(DEVANAGARI SIGN NUKTA)']
+    changed_span: raw=['U+095C(DEVANAGARI LETTER DDDHA)'] -> nfc=['U+0921(DEVANAGARI LETTER DDA)', 'U+093C(DEVANAGARI SIGN NUKTA)']
+  Line 45 (tok_raw=160, tok_nfc=162):
+    raw_cp_all: ['U+0921', 'U+0941', 'U+0935', 'U+0948', 'U+0932', 'U+002C', 'U+0020', 'U+091C', 'U+094B', 'U+0020', 'U+0935', 'U+093F', 'U+0935', 'U+093E', 'U+0939', 'U+093F', 'U+0924', 'U+0020', 'U+0939', 'U+0948', 'U+0020', 'U+0914', 'U+0930', 'U+0020', 'U+0909']...
+    nfc_cp_all: ['U+0921', 'U+0941', 'U+0935', 'U+0948', 'U+0932', 'U+002C', 'U+0020', 'U+091C', 'U+094B', 'U+0020', 'U+0935', 'U+093F', 'U+0935', 'U+093E', 'U+0939', 'U+093F', 'U+0924', 'U+0020', 'U+0939', 'U+0948', 'U+0020', 'U+0914', 'U+0930', 'U+0020', 'U+0909']...
+    changed_span: raw=['U+095C(DEVANAGARI LETTER DDDHA)'] -> nfc=['U+0921(DEVANAGARI LETTER DDA)', 'U+093C(DEVANAGARI SIGN NUKTA)']

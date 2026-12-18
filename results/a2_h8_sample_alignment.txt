@@ -1,0 +1,37 @@
+H8: Line-by-line alignment inspection of starter_kit/corpus_sample vs FLORES-200
+Sample lines: eng=10, hin=10
+
+[Line 1] eng_tok=12 eng_w=8 | hin_tok=47 hin_w=7 | hin/eng_tok=3.92x
+  ENG: Bengaluru International Airport handled record traffic in March.
+  HIN: मुझे सुबह की चाय बहुत पसंद है।
+[Line 2] eng_tok=9 eng_w=7 | hin_tok=61 hin_w=8 | hin/eng_tok=6.78x
+  ENG: The Quarterly Review meeting moved to Thursday.
+  HIN: बेंगलुरु में आज हल्की बारिश हो रही है।
+[Line 3] eng_tok=13 eng_w=12 | hin_tok=47 hin_w=7 | hin/eng_tok=3.62x
+  ENG: I bought this book yesterday from a small shop near MG Road.
+  HIN: यह किताब मैंने कल ही खरीदी थी।
+[Line 4] eng_tok=8 eng_w=7 | hin_tok=51 hin_w=7 | hin/eng_tok=6.38x
+  ENG: Children are playing cricket on the ground.
+  HIN: हम अगले हफ़्ते मैसूर जा रहे हैं।
+[Line 5] eng_tok=7 eng_w=6 | hin_tok=34 hin_w=5 | hin/eng_tok=4.86x
+  ENG: The train arrived exactly on time.
+  HIN: क्या तुमने खाना खा लिया?
+[Line 6] eng_tok=11 eng_w=8 | hin_tok=40 hin_w=5 | hin/eng_tok=3.64x
+  ENG: NASA and ISRO announced a joint mission update.
+  HIN: ट्रेन ठीक समय पर पहुँची।
+[Line 7] eng_tok=10 eng_w=7 | hin_tok=59 hin_w=7 | hin/eng_tok=5.90x
+  ENG: Please keep the books  in the cupboard.
+  HIN: बच्चे मैदान में क्रिकेट खेल रहे हैं।
+[Line 8] eng_tok=9 eng_w=6 | hin_tok=35 hin_w=4 | hin/eng_tok=3.89x
+  ENG: We are visiting Mysuru next week.
+  HIN: मुझे थोड़ा पानी चाहिए।
+[Line 9] eng_tok=7 eng_w=6 | hin_tok=40 hin_w=6 | hin/eng_tok=5.71x
+  ENG: Do you want tea or coffee?
+  HIN: आज दफ़्तर में बहुत काम था।
+[Line 10] eng_tok=13 eng_w=11 | hin_tok=45 hin_w=5 | hin/eng_tok=3.46x
+  ENG: The GPU cluster ran out of memory during the night job.
+  HIN: किताबें  अलमारी में रखी हैं।
+
+=== Per-line hin_tok / eng_tok ratio dispersion ===
+sample (n=10): mean=4.814, stdev=1.274, min=3.462, max=6.778
+flores (n=1012): mean=7.280, stdev=1.494, min=3.474, max=14.667

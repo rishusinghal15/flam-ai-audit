@@ -1,0 +1,5 @@
+=== A1 Script Audit Negative Control ===
+Input (expected=KANNADA): ವ್ಯಾಟिकನ್ ನಗರ ತನ್ನ ಶಾಸನ ಮತ್ತು ಅಧಿಕೃತ ಸಂವಹನಗಳಲ್ಲಿ ಇಟಾಲಿಯನ್ ಅನ್ನು ಬಳಸುತ್ತದೆ.
+Detected scripts: ['DEVANAGARI', 'KANNADA']
+Flagged foreign scripts (excluding KANNADA, LATIN): ['DEVANAGARI']
+Flagged: True

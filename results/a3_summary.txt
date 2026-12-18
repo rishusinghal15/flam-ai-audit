@@ -1,0 +1,103 @@
+=== A3 Corrected Analysis (FLORES-200 devtest, n=1012, NFC, no lowercasing, micro-averaged) ===
+
+--- English baseline tokens / sentence by tokenizer ---
+  gpt2                     (vocab=50257): eng = 26.72 tok/sent
+  xlm-roberta-base         (vocab=250002): eng = 30.30 tok/sent
+  google/muril-base-cased  (vocab=197258): eng = 27.25 tok/sent
+  Qwen/Qwen2.5-0.5B        (vocab=151665): eng = 27.29 tok/sent
+
+--- Denominator: per_sentence (Tokens / parallel sentence) ---
+tokenizer                lang   total_tok     value  ratio/eng       95% CI (ratio)
+-----------------------------------------------------------------------------------
+gpt2                     eng        27044     26.72      1.00x     [1.0000, 1.0000]
+gpt2                     hin       200688    198.31      7.42x     [7.3300, 7.5089]
+gpt2                     kan       367366    363.01     13.58x   [13.4248, 13.7417]
+gpt2                     tam       420171    415.19     15.54x   [15.3474, 15.7049]
+gpt2                     tel       350748    346.59     12.97x   [12.8064, 13.1286]
+xlm-roberta-base         eng        30661     30.30      1.00x     [1.0000, 1.0000]
+xlm-roberta-base         hin        38221     37.77      1.25x     [1.2352, 1.2569]
+xlm-roberta-base         kan        41459     40.97      1.35x     [1.3368, 1.3655]
+xlm-roberta-base         tam        41354     40.86      1.35x     [1.3341, 1.3618]
+xlm-roberta-base         tel        40372     39.89      1.32x     [1.3022, 1.3315]
+google/muril-base-cased  eng        27581     27.25      1.00x     [1.0000, 1.0000]
+google/muril-base-cased  hin        31924     31.55      1.16x     [1.1466, 1.1676]
+google/muril-base-cased  kan        29382     29.03      1.07x     [1.0531, 1.0773]
+google/muril-base-cased  tam        29204     28.86      1.06x     [1.0469, 1.0704]
+google/muril-base-cased  tel        33190     32.80      1.20x     [1.1894, 1.2185]
+Qwen/Qwen2.5-0.5B        eng        27621     27.29      1.00x     [1.0000, 1.0000]
+Qwen/Qwen2.5-0.5B        hin       121957    120.51      4.42x     [4.3599, 4.4664]
+Qwen/Qwen2.5-0.5B        kan       191127    188.86      6.92x     [6.8320, 7.0032]
+Qwen/Qwen2.5-0.5B        tam       168828    166.83      6.11x     [6.0373, 6.1842]
+Qwen/Qwen2.5-0.5B        tel       193169    190.88      6.99x     [6.9004, 7.0851]
+
+--- Denominator: per_utf8_byte (Tokens / UTF-8 byte) ---
+tokenizer                lang   total_tok  total_denom     value  ratio/eng
+---------------------------------------------------------------------------
+gpt2                     eng        27044       132096    0.2047      1.00x
+gpt2                     hin       200688       337439    0.5947      2.90x
+gpt2                     kan       367366       375341    0.9788      4.78x
+gpt2                     tam       420171       421635    0.9965      4.87x
+gpt2                     tel       350748       353661    0.9918      4.84x
+xlm-roberta-base         eng        30661       132096    0.2321      1.00x
+xlm-roberta-base         hin        38221       337439    0.1133      0.49x
+xlm-roberta-base         kan        41459       375341    0.1105      0.48x
+xlm-roberta-base         tam        41354       421635    0.0981      0.42x
+xlm-roberta-base         tel        40372       353661    0.1142      0.49x
+google/muril-base-cased  eng        27581       132096    0.2088      1.00x
+google/muril-base-cased  hin        31924       337439    0.0946      0.45x
+google/muril-base-cased  kan        29382       375341    0.0783      0.37x
+google/muril-base-cased  tam        29204       421635    0.0693      0.33x
+google/muril-base-cased  tel        33190       353661    0.0938      0.45x
+Qwen/Qwen2.5-0.5B        eng        27621       132096    0.2091      1.00x
+Qwen/Qwen2.5-0.5B        hin       121957       337439    0.3614      1.73x
+Qwen/Qwen2.5-0.5B        kan       191127       375341    0.5092      2.44x
+Qwen/Qwen2.5-0.5B        tam       168828       421635    0.4004      1.91x
+Qwen/Qwen2.5-0.5B        tel       193169       353661    0.5462      2.61x
+
+--- Denominator: per_grapheme (Tokens / grapheme cluster (\X)) ---
+tokenizer                lang   total_tok  total_denom     value  ratio/eng
+---------------------------------------------------------------------------
+gpt2                     eng        27044       131966    0.2049      1.00x
+gpt2                     hin       200688        85956    2.3348     11.39x
+gpt2                     kan       367366        90371    4.0651     19.84x
+gpt2                     tam       420171        99724    4.2133     20.56x
+gpt2                     tel       350748        76567    4.5809     22.35x
+xlm-roberta-base         eng        30661       131966    0.2323      1.00x
+xlm-roberta-base         hin        38221        85956    0.4447      1.91x
+xlm-roberta-base         kan        41459        90371    0.4588      1.97x
+xlm-roberta-base         tam        41354        99724    0.4147      1.78x
+xlm-roberta-base         tel        40372        76567    0.5273      2.27x
+google/muril-base-cased  eng        27581       131966    0.2090      1.00x
+google/muril-base-cased  hin        31924        85956    0.3714      1.78x
+google/muril-base-cased  kan        29382        90371    0.3251      1.56x
+google/muril-base-cased  tam        29204        99724    0.2928      1.40x
+google/muril-base-cased  tel        33190        76567    0.4335      2.07x
+Qwen/Qwen2.5-0.5B        eng        27621       131966    0.2093      1.00x
+Qwen/Qwen2.5-0.5B        hin       121957        85956    1.4188      6.78x
+Qwen/Qwen2.5-0.5B        kan       191127        90371    2.1149     10.10x
+Qwen/Qwen2.5-0.5B        tam       168828        99724    1.6930      8.09x
+Qwen/Qwen2.5-0.5B        tel       193169        76567    2.5229     12.05x
+
+--- Denominator: per_word (Tokens / whitespace word (split())) ---
+tokenizer                lang   total_tok  total_denom     value  ratio/eng
+---------------------------------------------------------------------------
+gpt2                     eng        27044        21901    1.2348      1.00x
+gpt2                     hin       200688        25643    7.8262      6.34x
+gpt2                     kan       367366        16100   22.8178     18.48x
+gpt2                     tam       420171        16775   25.0475     20.28x
+gpt2                     tel       350748        16938   20.7078     16.77x
+xlm-roberta-base         eng        30661        21901    1.4000      1.00x
+xlm-roberta-base         hin        38221        25643    1.4905      1.06x
+xlm-roberta-base         kan        41459        16100    2.5751      1.84x
+xlm-roberta-base         tam        41354        16775    2.4652      1.76x
+xlm-roberta-base         tel        40372        16938    2.3835      1.70x
+google/muril-base-cased  eng        27581        21901    1.2593      1.00x
+google/muril-base-cased  hin        31924        25643    1.2449      0.99x
+google/muril-base-cased  kan        29382        16100    1.8250      1.45x
+google/muril-base-cased  tam        29204        16775    1.7409      1.38x
+google/muril-base-cased  tel        33190        16938    1.9595      1.56x
+Qwen/Qwen2.5-0.5B        eng        27621        21901    1.2612      1.00x
+Qwen/Qwen2.5-0.5B        hin       121957        25643    4.7560      3.77x
+Qwen/Qwen2.5-0.5B        kan       191127        16100   11.8712      9.41x
+Qwen/Qwen2.5-0.5B        tam       168828        16775   10.0643      7.98x
+Qwen/Qwen2.5-0.5B        tel       193169        16938   11.4045      9.04x

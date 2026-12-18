@@ -1,0 +1,107 @@
+=== PART B CAPACITY & THROUGHPUT RECONCILIATION ===
+
+--- B1: KV-Cache Arithmetic & Memory Conventions ---
+KV bytes/token = 2 * 28 * 8 * 128 * 2 = 114688 B/tok (112.0 KiB/tok)
+4096-token sequence KV = 4096 * 114688 = 469762048 B (448.0 MiB, 0.469762 GB)
+Weights (4.2B params * 2 B fp16) = 8400000000 B (8.400 GB / 7.8231 GiB)
+
+[Decimal GB convention: 1 GB = 10^9 B]
+  Total GPU = 24000000000 B (24.000 GB)
+  Utilized (0.92) = 22080000000 B (22.080 GB)
+  Overhead = 1600000000 B (1.600 GB)
+  Usable KV = 22080000000 - 8400000000 - 1600000000 = 12080000000 B (12.080 GB)
+  Max 4096-tok sequences = 12080000000 / 469762048 = 25.7151 -> 25 sequences
+
+[Binary GiB convention: 1 GiB = 2^30 B (weights = 4.2e9 * 2 B = 8.4e9 B)]
+  Total GPU = 25769803776 B (24.000 GiB)
+  Utilized (0.92) = 23708219473.92 B (22.080 GiB)
+  Overhead = 1717986918.4 B (1.600 GiB)
+  Usable KV = 13590232555.52 B (12.6569 GiB / 13.590 GB)
+  Max 4096-tok sequences = 13590232555.52 / 469762048 = 28.9300 -> 28 sequences
+
+Per-row KV utilization comparison:
+batch prompt  gen pred_GB(cap) pred_GiB(cap)  log_util   err_GB  err_GiB  preempt
+-----------------------------------------------------------------------------------
+    1    512  256       0.0073        0.0065      0.01   0.0027   0.0035        0
+    2    512  256       0.0146        0.0130      0.01   0.0046   0.0030        0
+    4    512  256       0.0292        0.0259      0.03   0.0008   0.0041        0
+    8    512  256       0.0583        0.0518      0.06   0.0017   0.0082        0
+   16    512  256       0.1167        0.1037      0.12   0.0033   0.0163        0
+   32    512  256       0.2333        0.2074      0.23   0.0033   0.0226        0
+   64    512  256       0.4667        0.4148      0.47   0.0033   0.0552        0
+    4   3584  512       0.1556        0.1383      0.16   0.0044   0.0217        0
+    8   3584  512       0.3111        0.2765      0.31   0.0011   0.0335        0
+   16   3584  512       0.6222        0.5531      0.62   0.0022   0.0669        0
+   24   3584  512       0.9333        0.8296      0.93   0.0033   0.1004        0
+   32   3584  512       0.9722        0.9679      0.97   0.0022   0.0021        7
+   48   3584  512       0.9722        0.9679      0.97   0.0022   0.0021       23
+
+Cap at integer max 4096-tok sequences: GB=0.9722 (25/25.7151), GiB=0.9679 (28/28.9300)
+Mean absolute error vs log kv_cache_util: decimal_GB = 0.0027 (max=0.0046), binary_GiB = 0.0261 (max=0.1004)
+Preemption onset check: batch=24 has 0 preempted; batch=32 has 7 preempted (32 - 25 = 7); batch=48 has 23 preempted (48 - 25 = 23).
+
+--- B2: Long-Context Sweep (prompt_len=3584, gen_len=512) ---
+batch   wall_s  rep_tok_s  ttft_p50  itl_p50    e2e_p95  preempt  kv_util  goodput_wc
+---------------------------------------------------------------------------------------
+    4    28.98      565.4     483.2    51.33    32673.3        0     0.16       70.67
+    8    36.30      902.6     519.0    62.26    39982.9        0     0.31      112.84
+   16    49.97     1311.4     498.3    77.20    54602.1        0     0.62      163.94
+   24    61.16     1607.4     500.5    96.07    69221.3        0     0.93      200.92
+   32    94.71     1384.0     636.9   101.79    97465.7        7     0.97      172.99
+   48   151.41     1298.5     955.4   100.00   105427.5       23     0.97      162.31
+Throughput drop from batch=24 peak (1607.4 tok/s): batch=32 -> 1384.0 (-13.90%), batch=48 -> 1298.5 (-19.22%).
+Prediction (Option 1 -- cap max_num_seqs=24, assuming each wave behaves like the measured batch=24 row):
+  Predicted wall_clock_s = 2 * 61.16 = 122.32 s (vs 151.41 s observed, -19.21%)
+  Predicted reported_tok_s = 1607.3 tok/s (vs 1298.5, +23.78%)
+  Predicted goodput = 200.92 gen tok/s (vs 162.31 gen tok/s observed, +23.78%)
+  Predicted preempted_seqs = 0 (vs 23 observed at batch=48).
+  Predicted tail-latency cost for wave 2: wait = 61.16 s -> total latency = 61.16 + 61.16 = 122.32 s (or 61.16 + 69.22 = 130.38 s using batch-24 e2e_p95) vs 105.43 s observed at batch=48.
+Prediction (Option 2 -- FP8 KV cache capacity only; throughput effect is not measured):
+  FP8 KV bytes/token = 2 * 28 * 8 * 128 * 1 = 57344 B/tok
+  4096-token seq FP8 KV = 4096 * 57344 = 234881024 B
+  Predicted max 4096-tok sequences = floor(12080000000 / 234881024) = floor(51.4303) = 51 sequences (batch=32 util=0.62, batch=48 util=0.93, predicted preempted_seqs=0).
+
+--- B3: reported_tok_s Recomputation & Honest Goodput ---
+batch prompt  gen  wall_s  recomputed_tok_s  reported_tok_s  abs_diff  goodput(gen/s)
+--------------------------------------------------------------------------------------
+    1    512  256   10.94             70.20            70.2     0.001           23.40
+    2    512  256   11.61            132.30           132.3     0.000           44.10
+    4    512  256   11.77            261.00           261.0     0.003           87.00
+    8    512  256   12.40            495.48           495.4     0.084          165.16
+   16    512  256   13.91            883.39           883.2     0.193          294.46
+   32    512  256   16.50           1489.45          1489.6     0.145          496.48
+   64    512  256   21.68           2267.16          2267.3     0.141          755.72
+    4   3584  512   28.98            565.36           565.4     0.045           70.67
+    8   3584  512   36.30            902.70           902.6     0.100          112.84
+   16   3584  512   49.97           1311.51          1311.4     0.107          163.94
+   24   3584  512   61.16           1607.33          1607.4     0.075          200.92
+   32   3584  512   94.71           1383.93          1384.0     0.070          172.99
+   48   3584  512  151.41           1298.51          1298.5     0.014          162.31
+Max |recomputed - reported_tok_s| across all 13 rows = 0.193 tok/s (rounding in wall_clock_s / reported_tok_s).
+
+Batch-24 long-prompt (prompt=3584, gen=512) goodput:
+  Way 1 (headline goodput, generated tokens / wall_clock_s): (24 * 512) / 61.16 = 12288 / 61.16 = 200.92 gen tok/s
+  Way 2 (reported_tok_s minus prompt-token share): 1607.4 * 512 / 4096 = 1607.4 - 1406.475 = 200.925 (~200.93) gen tok/s
+  Optimistic cross-check 1 (median timings: ttft_ms_p50 + (gen_len-1)*itl_ms_p50): T_p50 = (500.5 + 511 * 96.07) / 1000 = 49.5923 s -> 12288 / 49.5923 = 247.78 gen tok/s (gap vs Way 1 = +23.33%)
+  Optimistic cross-check 2 (decode-only median: batch_size * 1000 / itl_ms_p50): 24 * 1000 / 96.07 = 249.82 gen tok/s
+Batch=16 goodput comparison (short vs long prompt): short(512/256) = 294.46 gen tok/s vs long(3584/512) = 163.94 gen tok/s (short is 1.80x higher goodput).
+
+Unexplained log inconsistency check (e2e_ms_p95 / 1000 vs wall_clock_s):
+  batch= 1, prompt= 512: e2e_p95= 12.86 s vs wall_clock_s= 10.94 s ( +1.92 s, e2e_p95 > wall_clock_s)
+  batch= 2, prompt= 512: e2e_p95= 13.05 s vs wall_clock_s= 11.61 s ( +1.44 s, e2e_p95 > wall_clock_s)
+  batch= 4, prompt= 512: e2e_p95= 13.41 s vs wall_clock_s= 11.77 s ( +1.64 s, e2e_p95 > wall_clock_s)
+  batch= 8, prompt= 512: e2e_p95= 14.14 s vs wall_clock_s= 12.40 s ( +1.74 s, e2e_p95 > wall_clock_s)
+  batch=16, prompt= 512: e2e_p95= 15.59 s vs wall_clock_s= 13.91 s ( +1.68 s, e2e_p95 > wall_clock_s)
+  batch=32, prompt= 512: e2e_p95= 18.50 s vs wall_clock_s= 16.50 s ( +2.00 s, e2e_p95 > wall_clock_s)
+  batch=64, prompt= 512: e2e_p95= 24.32 s vs wall_clock_s= 21.68 s ( +2.64 s, e2e_p95 > wall_clock_s)
+  batch= 4, prompt=3584: e2e_p95= 32.67 s vs wall_clock_s= 28.98 s ( +3.69 s, e2e_p95 > wall_clock_s)
+  batch= 8, prompt=3584: e2e_p95= 39.98 s vs wall_clock_s= 36.30 s ( +3.68 s, e2e_p95 > wall_clock_s)
+  batch=16, prompt=3584: e2e_p95= 54.60 s vs wall_clock_s= 49.97 s ( +4.63 s, e2e_p95 > wall_clock_s)
+  batch=24, prompt=3584: e2e_p95= 69.22 s vs wall_clock_s= 61.16 s ( +8.06 s, e2e_p95 > wall_clock_s)
+  batch=32, prompt=3584: e2e_p95= 97.47 s vs wall_clock_s= 94.71 s ( +2.76 s, e2e_p95 > wall_clock_s)
+  batch=48, prompt=3584: e2e_p95=105.43 s vs wall_clock_s=151.41 s (-45.98 s, e2e_p95 < wall_clock_s)
+
+--- B4: Confirming Serving Metric (If Stack Is vLLM) ---
+Primary counter (if vLLM): vllm:num_preemptions_total alongside KV-cache usage gauge (expected ~0.97 at saturation): 0 for batch<=24, >=7 at batch=32, >=23 at batch=48.
+Conditional recomputed prefill tokens (if preemption uses recompute mode, prompt_len=3584):
+  batch<=24: 0 tokens; batch=32: >= 7 * 3584 = 25088 tokens; batch=48: >= 23 * 3584 = 82432 tokens.

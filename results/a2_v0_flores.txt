@@ -1,0 +1,13 @@
+﻿tokenizer: gpt2
+lang      fertility (tok/word)    tok/char
+------------------------------------------
+eng                       1.29       0.214
+hin                       7.87       1.529
+kan                      22.57       2.660
+tam                      25.13       2.724
+tel                      20.57       2.645
+
+hin is 6.11x the fertility of eng (worse tokenization)
+kan is 17.53x the fertility of eng (worse tokenization)
+tam is 19.52x the fertility of eng (worse tokenization)
+tel is 15.97x the fertility of eng (worse tokenization)

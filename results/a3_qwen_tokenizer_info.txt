@@ -1,0 +1,14 @@
+=== Qwen2.5-0.5B Tokenizer-Only Download Verification ===
+repo_id: Qwen/Qwen2.5-0.5B
+un_gated_confirmed_by_download: True
+tokenizer_class: Qwen2Tokenizer
+config.vocab_size: 151936
+tok.vocab_size: 151643
+len(tokenizer): 151665
+snapshot_dir: <HF_CACHE>\models--Qwen--Qwen2.5-0.5B\snapshots\060db6499f32faf8b98477b0a26969ef7d8b9987
+downloaded_files (5, total=11488226 bytes / 10.96 MiB):
+  - config.json: 681 bytes (0.67 KiB)
+  - merges.txt: 1671839 bytes (1632.66 KiB)
+  - tokenizer.json: 7031645 bytes (6866.84 KiB)
+  - tokenizer_config.json: 7228 bytes (7.06 KiB)
+  - vocab.json: 2776833 bytes (2711.75 KiB)

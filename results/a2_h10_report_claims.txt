@@ -1,0 +1,20 @@
+H10 & REPORT_v0 Claims on FLORES-200 devtest (1012 parallel sentences, raw text)
+
+=== H10: Tokens per parallel sentence across tokenizers ===
+tokenizer             vocab_sz    eng(t/s)    hin(t/s)    kan(t/s)    tam(t/s)    tel(t/s) |  hin/eng  kan/eng  tam/eng  tel/eng
+--------------------------------------------------------------------------------------------------------------------------------
+gpt2                     50257       26.72      198.11      363.15      415.19      346.64 |    7.41x   13.59x   15.54x   12.97x
+xlm-roberta-base        250002       30.30       37.77       40.99       40.87       39.90 |    1.25x    1.35x    1.35x    1.32x
+muril-base-cased        197258       27.25       31.60       29.06       28.86       32.79 |    1.16x    1.07x    1.06x    1.20x
+
+Hindi tok/sent reduction: gpt2=198.11 -> xlm-roberta-base=37.77 (5.25x fewer tokens) -> muril-base-cased=31.60 (6.27x fewer tokens).
+
+=== Claim (a): Coupling of tok/word and tok/char within gpt2 ===
+  eng (gpt2, n=1012): Pearson r(tok/word, tok/char) = 0.6654; micro tok/word = 1.2348, micro tok/char = 0.2049, ratio (tok/word)/(tok/char) = avg_char/avg_word = 6.0256
+  hin (gpt2, n=1012): Pearson r(tok/word, tok/char) = 0.7803; micro tok/word = 7.8182, micro tok/char = 1.5295, ratio (tok/word)/(tok/char) = avg_char/avg_word = 5.1117
+  Algebraic identity: (hin/eng tok/cp) / (hin/eng tok/word) = (hin_w/hin_cp)/(eng_w/eng_cp) = (7.463x) / (6.331x) = 1.1788.
+
+=== Claim (b): Tokens per parallel sentence ratio (hin/eng) on FLORES ===
+  gpt2                : eng=26.72 tok/sent, hin=198.11 tok/sent -> hin/eng = 7.41x
+  xlm-roberta-base    : eng=30.30 tok/sent, hin=37.77 tok/sent -> hin/eng = 1.25x
+  muril-base-cased    : eng=27.25 tok/sent, hin=31.60 tok/sent -> hin/eng = 1.16x

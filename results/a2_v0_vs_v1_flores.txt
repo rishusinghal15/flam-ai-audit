@@ -1,0 +1,29 @@
+=== fertility_v0.py (default) on FLORES ===
+﻿tokenizer: gpt2
+lang      fertility (tok/word)    tok/char
+------------------------------------------
+eng                       1.29       0.214
+hin                       7.87       1.529
+kan                      22.57       2.660
+tam                      25.13       2.724
+tel                      20.57       2.645
+
+hin is 6.11x the fertility of eng (worse tokenization)
+kan is 17.53x the fertility of eng (worse tokenization)
+tam is 19.52x the fertility of eng (worse tokenization)
+tel is 15.97x the fertility of eng (worse tokenization)
+
+=== fertility_v1.py (--split-whitespace --micro --no-lower --per-sentence) on FLORES ===
+﻿tokenizer: gpt2
+lang      fertility (tok/word)    tok/char    tok/sent
+------------------------------------------------------
+eng                       1.23       0.205       26.72
+hin                       7.83       1.530      198.31
+kan                      22.82       2.662      363.01
+tam                      25.05       2.726      415.19
+tel                      20.71       2.648      346.59
+
+hin is 7.42x the tok/sent of eng (worse tokenization)
+kan is 13.58x the tok/sent of eng (worse tokenization)
+tam is 15.54x the tok/sent of eng (worse tokenization)
+tel is 12.97x the tok/sent of eng (worse tokenization)

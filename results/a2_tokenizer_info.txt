@@ -1,0 +1,26 @@
+=== Tokenizer Metadata & Downloaded Files (Tokenizer-Only) ===
+
+[tiktoken] gpt2
+  vocab_size (n_vocab): 50257
+
+[huggingface] FacebookAI/xlm-roberta-base
+  tokenizer_class: XLMRobertaTokenizer
+  vocab_size (tok.vocab_size): 250002
+  len(tok) (with added tokens): 250002
+  snapshot_dir: <HF_CACHE>\models--FacebookAI--xlm-roberta-base\snapshots\e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
+  downloaded_files (4, total=14166409 bytes / 13.51 MiB):
+    - config.json: 615 bytes (0.60 KiB)
+    - sentencepiece.bpe.model: 5069051 bytes (4950.25 KiB)
+    - tokenizer.json: 9096718 bytes (8883.51 KiB)
+    - tokenizer_config.json: 25 bytes (0.02 KiB)
+
+[huggingface] google/muril-base-cased
+  tokenizer_class: BertTokenizer
+  vocab_size (tok.vocab_size): 197258
+  len(tok) (with added tokens): 197258
+  snapshot_dir: <HF_CACHE>\models--google--muril-base-cased\snapshots\afd9f36c7923d54e97903922ff1b260d091d202f
+  downloaded_files (4, total=3163729 bytes / 3.02 MiB):
+    - config.json: 411 bytes (0.40 KiB)
+    - special_tokens_map.json: 113 bytes (0.11 KiB)
+    - tokenizer_config.json: 206 bytes (0.20 KiB)
+    - vocab.txt: 3162999 bytes (3088.87 KiB)

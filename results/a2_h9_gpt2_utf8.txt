@@ -1,0 +1,8 @@
+H9: gpt2 single-token UTF-8 validity & tokens/byte on FLORES-200 devtest (n_vocab=50257)
+lang   total_tok  invalid_utf8_tok  invalid_frac  total_bytes   tok/byte
+------------------------------------------------------------------------
+eng        27044                72       0.0027       132096     0.2047
+hin       200483            189306       0.9442       337094     0.5947
+kan       367504            349266       0.9504       375480     0.9788
+tam       420177            401220       0.9549       421641     0.9965
+tel       350797            331492       0.9450       353711     0.9918

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+venv/
+*.tar.gz
+*.zip
+.env
+AI_Intern_Assignment_2026.pdf
+starter_kit/
+partA/corpus_sample/
+partB/bench_log.csv
+partB/model_spec.md
+partA/fertility_v0.py

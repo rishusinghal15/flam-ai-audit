@@ -1,0 +1,28 @@
+H5: line.lower() (v0 before) vs original case (after) [tokenizer=gpt2]
+corpus  lang chg_lines before_fert  after_fert    fert_d  pct_vs_v0  pct_vs_orig before_tpc  after_tpc
+------------------------------------------------------------------------------------------------------
+sample  eng         10      1.2652      1.2293   -0.0359     -2.84%       +2.92%     0.2256     0.2196
+sample  hin          0      7.4485      7.4485   +0.0000     +0.00%       +0.00%     1.5791     1.5791
+  [sample] eng-relative fertility ratios:
+    hin/eng: before(lower)=5.8871x -> after(raw)=6.0590x (delta=+0.1718x)
+flores  eng       1012      1.2874      1.2444   -0.0429     -3.34%       +3.45%     0.2141     0.2070
+flores  hin         38      7.8651      7.8647   -0.0004     -0.00%       +0.00%     1.5293     1.5292
+flores  kan         66     22.5698     22.5686   -0.0012     -0.01%       +0.01%     2.6599     2.6597
+flores  tam         66     25.1270     25.1256   -0.0015     -0.01%       +0.01%     2.7239     2.7238
+flores  tel        141     20.5656     20.5598   -0.0058     -0.03%       +0.03%     2.6452     2.6444
+  [flores] eng-relative fertility ratios:
+    hin/eng: before(lower)=6.1095x -> after(raw)=6.3200x (delta=+0.2105x)
+    kan/eng: before(lower)=17.5318x -> after(raw)=18.1357x (delta=+0.6039x)
+    tam/eng: before(lower)=19.5182x -> after(raw)=20.1904x (delta=+0.6723x)
+    tel/eng: before(lower)=15.9750x -> after(raw)=16.5215x (delta=+0.5465x)
+
+First 3 FLORES Hindi lines changed by line.lower() (exact differing characters):
+  Line 9 diffs=['Q->q', 'V->v', 'C->c']
+    orig : 2017 के अंत में, सिमिनॉफ़ शॉपिंग टेलीविज़न चैनल QVC में दिखाई दिए.
+    lower: 2017 के अंत में, सिमिनॉफ़ शॉपिंग टेलीविज़न चैनल qvc में दिखाई दिए.
+  Line 10 diffs=['A->a', 'D->d', 'T->t']
+    orig : रिंग ने अपनी प्रतिस्पर्धी कंपनी ADT कॉर्पोरेशन के साथ एक मुकदमा निपटाया है.
+    lower: रिंग ने अपनी प्रतिस्पर्धी कंपनी adt कॉर्पोरेशन के साथ एक मुकदमा निपटाया है.
+  Line 12 diffs=['Z->z', 'M->m']
+    orig : एक एंटीबॉडी कॉकटेल, ZMapp, ने शुरुआत में इस क्षेत्र में विश्वास दिखाया था, लेकिन औपचारिक अध्ययनों ने संकेत दिया कि मौत को रोकने में प्रत्याशित लाभ की तुलना में इसका लाभ कम था।
+    lower: एक एंटीबॉडी कॉकटेल, zmapp, ने शुरुआत में इस क्षेत्र में विश्वास दिखाया था, लेकिन औपचारिक अध्ययनों ने संकेत दिया कि मौत को रोकने में प्रत्याशित लाभ की तुलना में इसका लाभ कम था।
